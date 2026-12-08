@@ -1,0 +1,69 @@
+enabled: true
+reset-interval-seconds: 300
+broadcast-on-reset: true
+teleport-players-up: true
+
+mine:
+  world: spawn
+  min-x: 198
+  min-y: 66
+  min-z: -112
+  max-x: 214
+  max-y: 73
+  max-z: -97
+
+tiers:
+  normal:
+    display-name: "&7Обычная"
+    weight: 45.0
+    blocks:
+      STONE: 42.0
+      COBBLESTONE: 18.0
+      COAL_ORE: 18.0
+      IRON_ORE: 14.0
+      COPPER_ORE: 8.0
+  rare:
+    display-name: "&#00BDFFРедкая"
+    weight: 25.0
+    blocks:
+      STONE: 24.0
+      DEEPSLATE_IRON_ORE: 24.0
+      GOLD_ORE: 20.0
+      REDSTONE_ORE: 18.0
+      LAPIS_ORE: 14.0
+  mythic:
+    display-name: "&#AA55FFМифическая"
+    weight: 12.0
+    blocks:
+      DEEPSLATE: 22.0
+      DIAMOND_ORE: 26.0
+      DEEPSLATE_DIAMOND_ORE: 22.0
+      EMERALD_ORE: 18.0
+      GOLD_BLOCK: 12.0
+  legendary:
+    display-name: "&#FFD700Легендарная"
+    weight: 6.0
+    blocks:
+      DEEPSLATE_DIAMOND_ORE: 28.0
+      DEEPSLATE_EMERALD_ORE: 24.0
+      DIAMOND_BLOCK: 22.0
+      EMERALD_BLOCK: 16.0
+      ANCIENT_DEBRIS: 10.0
+  nether:
+    display-name: "&#FF4D4DАдская"
+    weight: 7.0
+    blocks:
+      NETHERRACK: 30.0
+      NETHER_GOLD_ORE: 26.0
+      NETHER_QUARTZ_ORE: 24.0
+      GILDED_BLACKSTONE: 12.0
+      ANCIENT_DEBRIS: 8.0
+  end:
+    display-name: "&#D88CFFЭндер"
+    weight: 5.0
+    blocks:
+      END_STONE: 35.0
+      END_STONE_BRICKS: 20.0
+      PURPUR_BLOCK: 18.0
+      CRYING_OBSIDIAN: 15.0
+      DIAMOND_ORE: 12.0

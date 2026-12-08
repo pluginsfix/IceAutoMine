@@ -1,0 +1,21 @@
+name: IceAutoMine
+version: '${project.version}'
+main: pluginsfix.iceautomine.IceAutoMine
+api-version: '1.21'
+author: pluginsfix
+description: Tiered auto-mine plugin for Paper and Folia
+folia-supported: true
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  iceautomine:
+    description: Manage IceAutoMine
+    aliases:
+      - automine
+    permission: iceautomine.admin
+
+permissions:
+  iceautomine.admin:
+    description: Access to IceAutoMine admin commands
+    default: op

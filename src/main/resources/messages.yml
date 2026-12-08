@@ -1,0 +1,24 @@
+messages:
+  no-permission:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fУ вас недостаточно &#FF4D4Dправ &fдля этой команды."
+    - "[sound] ENTITY_VILLAGER_NO 1.0 1.0"
+  player-only:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fЭта команда доступна только &#FF4D4Dигрокам&f."
+  unknown-command:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fИспользование: &#00BDFF/automine <reset|setpos1|setpos2|status|reload>"
+  reloaded:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fКонфигурация автошахты &#00BDFFперезагружена&f."
+    - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP 1.0 1.2"
+  tier-not-found:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fРедкость &#FF4D4D{tier} &fне найдена."
+  pos1-set:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fТочка 1 установлена: &#00BDFF{x}, {y}, {z}"
+  pos2-set:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fТочка 2 установлена: &#00BDFF{x}, {y}, {z}"
+  reset-broadcast:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fАвтошахта обновлена! Текущая редкость: {tier}"
+  reset-done:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fШахта принудительно обновлена: {tier}"
+  status:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fТекущая редкость: {tier} &8| &fСледующая: {next} &8| &fСброс через: &#00BDFF{time}"
+  empty-tier-placeholder: "&7Нет"
