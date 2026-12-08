@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public final class MineConfigLoader {
 
@@ -53,13 +54,27 @@ public final class MineConfigLoader {
             }
         }
 
+        Map<String, Double> sellPrices = new LinkedHashMap<>();
+        ConfigurationSection pricesSection = config.getConfigurationSection("sell-prices");
+        if (pricesSection != null) {
+            for (String mat : pricesSection.getKeys(false)) {
+                double price = pricesSection.getDouble(mat, 0.0);
+                if (price > 0.0) {
+                    sellPrices.put(mat, price);
+                }
+            }
+        }
+
         return new MineRuleSet(
                 config.getBoolean("enabled", true),
-                config.getInt("reset-interval-seconds", 300),
-                config.getBoolean("broadcast-on-reset", true),
-                config.getBoolean("teleport-players-up", true),
+                config.getInt("regen-delay-seconds", 20),
+                config.getInt("tier-interval-seconds", 300),
+                config.getBoolean("broadcast-on-tier-change", true),
+                config.getBoolean("protect-non-ores", true),
                 bounds,
-                tiers
+                Set.copyOf(config.getStringList("mineable-ores")),
+                tiers,
+                sellPrices
         );
     }
 }

@@ -3,10 +3,11 @@ version: '${project.version}'
 main: pluginsfix.iceautomine.IceAutoMine
 api-version: '1.21'
 author: pluginsfix
-description: Tiered auto-mine plugin for Paper and Folia
+description: Regenerating ore cave and sell plugin for Paper and Folia
 folia-supported: true
 softdepend:
   - PlaceholderAPI
+  - Vault
 
 commands:
   iceautomine:
@@ -14,8 +15,17 @@ commands:
     aliases:
       - automine
     permission: iceautomine.admin
+  minesell:
+    description: Sell mined ores
+    permission: iceautomine.use
 
 permissions:
+  iceautomine.use:
+    description: Allow selling ores at the auto-mine NPC
+    default: true
   iceautomine.admin:
     description: Access to IceAutoMine admin commands
     default: op
+  iceautomine.bypass:
+    description: Bypass non-ore block break protection inside the mine
+    default: false

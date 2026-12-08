@@ -5,7 +5,7 @@ messages:
   player-only:
     - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fЭта команда доступна только &#FF4D4Dигрокам&f."
   unknown-command:
-    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fИспользование: &#00BDFF/automine <reset|setpos1|setpos2|status|reload>"
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fИспользование: &#00BDFF/automine <tier|restore|setpos1|setpos2|status|sell|reload>"
   reloaded:
     - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fКонфигурация автошахты &#00BDFFперезагружена&f."
     - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP 1.0 1.2"
@@ -15,10 +15,22 @@ messages:
     - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fТочка 1 установлена: &#00BDFF{x}, {y}, {z}"
   pos2-set:
     - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fТочка 2 установлена: &#00BDFF{x}, {y}, {z}"
-  reset-broadcast:
-    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fАвтошахта обновлена! Текущая редкость: {tier}"
-  reset-done:
-    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fШахта принудительно обновлена: {tier}"
+  tier-changed-broadcast:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fРедкость пещеры шахты сменилась на {tier}"
+  tier-changed-done:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fРедкость пещеры переключена на {tier}"
+  restored-done:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fВосстановлено &#00BDFF{count} &fруд в пещере."
   status:
-    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fТекущая редкость: {tier} &8| &fСледующая: {next} &8| &fСброс через: &#00BDFF{time}"
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fРедкость: {tier} &8| &fСледующая: {next} &8| &fСмена через: &#00BDFF{time}"
+  cannot-break-here:
+    - "[actionbar] &#FF4D4D✖ &fВ пещере можно добывать только руды!"
+  sell-success:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fВы сдали &#00BDFF{count} &fресурсов в АвтоШахту за &#00BDFF{amount} &f㒏"
+    - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP 1.0 1.2"
+  sell-empty:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fУ вас нет добытых руд для сдачи в &#00BDFFАвтоШахту&f."
+    - "[sound] ENTITY_VILLAGER_NO 0.8 1.2"
+  economy-unavailable:
+    - "[message] &f㒛 &#00BDFF&lICEWORLD &8» &fСервис экономики временно &#FF4D4Dнедоступен&f."
   empty-tier-placeholder: "&7Нет"

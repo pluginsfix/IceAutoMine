@@ -30,7 +30,7 @@ public final class IceAutoMineExpansion extends PlaceholderExpansion {
 
     @Override
     public String getVersion() {
-        return "1.0.0";
+        return "2.0.0";
     }
 
     @Override
@@ -51,8 +51,8 @@ public final class IceAutoMineExpansion extends PlaceholderExpansion {
                     .map(MineTier::displayName)
                     .orElseGet(() -> messages.getRaw("empty-tier-placeholder"));
             case "time" -> state.formattedTimeRemaining();
-            case "time_seconds" -> String.valueOf(state.secondsUntilReset());
-            case "percent" -> String.valueOf(state.remainingPercentage());
+            case "time_seconds" -> String.valueOf(state.secondsUntilTierChange());
+            case "regenerating" -> String.valueOf(state.regeneratingCount());
             default -> null;
         };
     }

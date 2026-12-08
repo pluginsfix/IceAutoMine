@@ -20,7 +20,7 @@ import java.util.Optional;
 public final class IceAutoMineCommand implements CommandExecutor, TabCompleter {
 
     private static final String ADMIN_PERMISSION = "iceautomine.admin";
-    private static final List<String> SUBCOMMANDS = List.of("reset", "setpos1", "setpos2", "status", "reload");
+    private static final List<String> SUBCOMMANDS = List.of("tier", "restore", "setpos1", "setpos2", "status", "sell", "reload");
 
     private final IceAutoMine plugin;
     private final MineSessionState state;
@@ -52,7 +52,18 @@ public final class IceAutoMineCommand implements CommandExecutor, TabCompleter {
             case "status" -> sendStatus(sender);
             case "setpos1" -> handleSetPos(sender, true);
             case "setpos2" -> handleSetPos(sender, false);
-            case "reset" -> handleReset(sender, args);
+            case "tier" -> handleTier(sender, args);
+            case "restore" -> {
+                int count = plugin.restoreAllPendingOres();
+                messages.send(sender, "restored-done", Map.of("count", String.valueOf(count)));
+            }
+            case "sell" -> {
+                if (!(sender instanceof Player player)) {
+                    messages.send(sender, "player-only");
+                } else {
+                    plugin.sellPlayerOres(player);
+                }
+            }
             default -> messages.send(sender, "unknown-command");
         }
         return true;
@@ -67,7 +78,7 @@ public final class IceAutoMineCommand implements CommandExecutor, TabCompleter {
             String prefix = args[0].toLowerCase(Locale.ROOT);
             return SUBCOMMANDS.stream().filter(s -> s.startsWith(prefix)).toList();
         }
-        if (args.length == 2 && "reset".equalsIgnoreCase(args[0])) {
+        if (args.length == 2 && "tier".equalsIgnoreCase(args[0])) {
             String prefix = args[1].toLowerCase(Locale.ROOT);
             return state.ruleSet().tiers().stream()
                     .map(MineTier::id)
@@ -77,7 +88,7 @@ public final class IceAutoMineCommand implements CommandExecutor, TabCompleter {
         return List.of();
     }
 
-    private void handleReset(CommandSender sender, String[] args) {
+    private void handleTier(CommandSender sender, String[] args) {
         MineTier forced = null;
         if (args.length >= 2) {
             Optional<MineTier> found = state.ruleSet().findTier(args[1]);
@@ -87,10 +98,10 @@ public final class IceAutoMineCommand implements CommandExecutor, TabCompleter {
             }
             forced = found.get();
         }
-        Optional<MineTier> applied = plugin.resetMine(forced, false);
+        Optional<MineTier> applied = plugin.rotateTier(forced, false);
         String tierName = applied.map(MineTier::displayName)
                 .orElseGet(() -> messages.getRaw("empty-tier-placeholder"));
-        messages.send(sender, "reset-done", Map.of("tier", tierName));
+        messages.send(sender, "tier-changed-done", Map.of("tier", tierName));
     }
 
     private void handleSetPos(CommandSender sender, boolean first) {
